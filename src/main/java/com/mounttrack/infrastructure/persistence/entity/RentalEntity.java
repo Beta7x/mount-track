@@ -11,9 +11,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "rentals")
+@NoArgsConstructor
+@AllArgsConstructor
 public class RentalEntity {
 
   @Id
@@ -34,17 +38,4 @@ public class RentalEntity {
   private double totalPrice;
   private String status;
 
-  public RentalEntity() {
-  }
-
-  public RentalEntity(UUID id, UserEntity user, EquipmentEntity equipment, LocalDate startDate, LocalDate endDate,
-      double totalPrice, String status) {
-    this.id = id;
-    this.user = user;
-    this.equipment = equipment;
-    this.startDate = startDate;
-    this.endDate = endDate;
-    this.totalPrice = totalPrice;
-    this.status = status;
-  }
 }

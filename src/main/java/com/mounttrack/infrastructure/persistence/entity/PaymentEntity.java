@@ -10,9 +10,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "payments")
+@NoArgsConstructor
+@AllArgsConstructor
 public class PaymentEntity {
 
   @Id
@@ -29,14 +33,4 @@ public class PaymentEntity {
   private String paymentType;
   private String status;
 
-  public PaymentEntity() {
-  }
-
-  public PaymentEntity(UUID id, UserEntity user, UUID refId, double amount, String paymentType, String status) {
-    this.id = id;
-    this.user = user;
-    this.refId = refId;
-    this.paymentType = paymentType;
-    this.status = status;
-  }
 }

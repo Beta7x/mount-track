@@ -7,9 +7,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "equipment")
+@NoArgsConstructor
+@AllArgsConstructor
 public class EquipmentEntity {
 
   @Id
@@ -20,14 +24,4 @@ public class EquipmentEntity {
   private String name;
   private int stock;
   private double pricePerDay;
-
-  public EquipmentEntity() {
-  }
-
-  public EquipmentEntity(UUID id, String name, int stock, double pricePerDay) {
-    this.id = id;
-    this.name = name;
-    this.stock = stock;
-    this.pricePerDay = pricePerDay;
-  }
 }

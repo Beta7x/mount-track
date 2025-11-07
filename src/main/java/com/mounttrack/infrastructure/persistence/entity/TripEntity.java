@@ -11,9 +11,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "trips")
+@NoArgsConstructor
+@AllArgsConstructor
 public class TripEntity {
 
   @Id
@@ -30,16 +34,4 @@ public class TripEntity {
   private int quota;
   private String status;
 
-  public TripEntity() {
-  }
-
-  public TripEntity(UUID id, MountainEntity mountain, LocalDate startDate, LocalDate endDate, int quota,
-      String status) {
-    this.id = id;
-    this.mountain = mountain;
-    this.startDate = startDate;
-    this.endDate = endDate;
-    this.quota = quota;
-    this.status = status;
-  }
 }

@@ -7,9 +7,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "mountains")
+@NoArgsConstructor
+@AllArgsConstructor
 public class MountainEntity {
 
   @Id
@@ -21,15 +25,4 @@ public class MountainEntity {
   private String location;
   private int elevation;
   private String difficulty;
-
-  public MountainEntity() {
-  }
-
-  public MountainEntity(UUID id, String name, String location, int elevation, String difficulty) {
-    this.id = id;
-    this.name = name;
-    this.location = location;
-    this.elevation = elevation;
-    this.difficulty = difficulty;
-  }
 }

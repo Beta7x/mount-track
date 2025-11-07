@@ -10,9 +10,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "trip_registrations")
+@NoArgsConstructor
+@AllArgsConstructor
 public class TripRegistrationEntity {
 
   @Id
@@ -31,14 +35,4 @@ public class TripRegistrationEntity {
   private String status;
   private String paymentStatus;
 
-  public TripRegistrationEntity() {
-  }
-
-  public TripRegistrationEntity(UUID id, UserEntity user, TripEntity trip, String status, String paymentStatus) {
-    this.id = id;
-    this.user = user;
-    this.trip = trip;
-    this.status = status;
-    this.paymentStatus = paymentStatus;
-  }
 }
